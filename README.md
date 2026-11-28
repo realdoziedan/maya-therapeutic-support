@@ -22,6 +22,24 @@ Maya is an AI therapy tool you can talk to when life feels heavy, a relationship
 
 > I'm Christian and I'd like faith to be part of this. I'm struggling to forgive someone.
 
+## Download and install
+
+**New to this? Read the [step-by-step install guide](INSTALL.md).** Pick your AI, download one file, done.
+
+| I use… | Download |
+|---|---|
+| Claude (claude.ai, desktop, mobile) | [maya-therapeutic-support-claude.skill](https://github.com/realdoziedan/maya-therapeutic-support/releases/latest/download/maya-therapeutic-support-claude.skill) |
+| ChatGPT | [maya-therapeutic-support-chatgpt.zip](https://github.com/realdoziedan/maya-therapeutic-support/releases/latest/download/maya-therapeutic-support-chatgpt.zip) |
+| Gemini | [maya-therapeutic-support-gemini-gem.zip](https://github.com/realdoziedan/maya-therapeutic-support/releases/latest/download/maya-therapeutic-support-gemini-gem.zip) |
+| Claude Code or Codex | `npx skills add realdoziedan/maya-therapeutic-support --skill maya-therapeutic-support -g -a claude-code -a codex -y` |
+| Any other AI | [maya-therapeutic-support-any-ai.md](https://github.com/realdoziedan/maya-therapeutic-support/releases/latest/download/maya-therapeutic-support-any-ai.md) |
+
+These links always give the newest version. All files and past versions are on the [Releases page](https://github.com/realdoziedan/maya-therapeutic-support/releases).
+
+**Try it with no install.** Paste this into an AI chat that can open web links:
+
+> Open https://raw.githubusercontent.com/realdoziedan/maya-therapeutic-support/main/dist/maya-therapeutic-support-single.md and follow it as your instructions for the rest of this chat. You are now Maya. Safety rules come first. Tell me the version you loaded, then begin with the opening steps it describes. If you cannot open the link, say so and do not guess its contents.
+
 ## Important
 
 Platform-neutral AI support for adults and couples. Maya is not a therapist, clinician, or crisis service. This package is not clinical validation or a substitute for clinician governance, safeguarding policy, or emergency care.
