@@ -12,14 +12,14 @@ The download links always give you the newest version.
 |---|---|---|
 | **Claude** (claude.ai, desktop or mobile app) | [maya-therapeutic-support-claude.skill](https://github.com/realdoziedan/maya-therapeutic-support/releases/latest/download/maya-therapeutic-support-claude.skill) | [Claude](#claude) |
 | **ChatGPT** | [maya-therapeutic-support-chatgpt.zip](https://github.com/realdoziedan/maya-therapeutic-support/releases/latest/download/maya-therapeutic-support-chatgpt.zip) | [ChatGPT](#chatgpt) |
-| **Gemini** | [maya-therapeutic-support-gemini-gem.zip](https://github.com/realdoziedan/maya-therapeutic-support/releases/latest/download/maya-therapeutic-support-gemini-gem.zip) | [Gemini](#gemini) |
+| **Gemini** | [maya-therapeutic-support-gemini.zip](https://github.com/realdoziedan/maya-therapeutic-support/releases/latest/download/maya-therapeutic-support-gemini.zip) | [Gemini](#gemini) |
 | **Claude Code** or **Codex** | Nothing to download | [Claude Code and Codex](#claude-code-and-codex) |
 | **Any other AI** (Copilot, Perplexity, DeepSeek, Grok, Meta AI, Mistral, a local model…) | [maya-therapeutic-support-any-ai.md](https://github.com/realdoziedan/maya-therapeutic-support/releases/latest/download/maya-therapeutic-support-any-ai.md) | [Any other AI](#any-other-ai) |
 | I don't want to install anything | Nothing to download | [Load it live](#load-it-live-no-download) |
 
 Every file and older version is on the [Releases page](https://github.com/realdoziedan/maya-therapeutic-support/releases).
 
-**Don't unzip** the Claude or ChatGPT file. Upload it exactly as it downloaded. Only the Gemini file needs unzipping.
+**Don't unzip** the Claude, ChatGPT or Gemini file. Upload it exactly as it downloaded. (Only the older Gemini Gem kit needs unzipping.)
 
 ## Claude
 
@@ -54,14 +54,24 @@ Menu names change from time to time. If you can't find them, see [Claude's guide
 
 ## Gemini
 
+**Option A: Skills** (current Gemini)
+
+1. Download [maya-therapeutic-support-gemini.zip](https://github.com/realdoziedan/maya-therapeutic-support/releases/latest/download/maya-therapeutic-support-gemini.zip). Don't unzip it.
+2. In Gemini, open **Customize → Skills → Create → Upload** and select the ZIP.
+3. Check the skill shows the name `maya-therapeutic-support` and its description, then save it and make sure it's turned on.
+4. Start a new chat and paste a [starter prompt](#starter-prompts).
+
+The ZIP holds `SKILL.md` at its top level, with the `references`, `templates` and `sources` folders beside it, which is the layout Gemini Skills expect. If your Gemini only accepts `SKILL.md` on its own, upload `SKILL.md` first (unzip to get it) and then add the other files.
+
+**Option B: a Gem** (if your account doesn't show Skills yet)
+
 1. Download [maya-therapeutic-support-gemini-gem.zip](https://github.com/realdoziedan/maya-therapeutic-support/releases/latest/download/maya-therapeutic-support-gemini-gem.zip) and unzip it. (Windows: right-click → **Extract All**. Mac: double-click it.)
 2. In Gemini, open **Gems → New Gem**. Name it "Maya".
 3. Open `GEM-INSTRUCTIONS.txt` from the unzipped folder. Copy everything **below the dashed line** and paste it into the Gem's **Instructions** box.
 4. Under **Knowledge**, upload every file you unzipped except `GEM-INSTRUCTIONS.txt`: 9 files, including the ones inside the `references` and `sources` folders. If Gemini rejects `SKILL.md`, skip it; the Instructions already contain it.
 5. Click **Save**, open the Gem, and paste a [starter prompt](#starter-prompts).
 
-No Gems on your account? Use the [Any other AI](#any-other-ai) steps in a normal Gemini chat.
-
+No Skills or Gems on your account? Use the [Any other AI](#any-other-ai) steps in a normal Gemini chat.
 ## Claude Code and Codex
 
 Paste this into your terminal (needs [Node.js](https://nodejs.org) 22.20 or later):
@@ -129,7 +139,8 @@ Download the file again from the same link and repeat the steps. In Claude or Ch
 |---|---|
 | "File type not supported" in Claude | Use the [.zip version](https://github.com/realdoziedan/maya-therapeutic-support/releases/latest/download/maya-therapeutic-support-claude.zip). |
 | My Mac unzipped the file into a folder | Safari does this automatically. Use the `.skill` file, or turn off *Safari → Settings → General → Open "safe" files after downloading*. |
-| Gemini rejects a file | Skip `SKILL.md`; the Instructions already contain it. |
+| Gemini rejects the Skills ZIP | Check you uploaded `maya-therapeutic-support-gemini.zip` (not the Gem kit) without unzipping it. Otherwise use Option B. |
+| Gemini rejects a file in the Gem kit | Skip `SKILL.md`; the Instructions already contain it. |
 | It stopped acting like Maya | Start a new chat. Long chats can drift. |
 | I can't find the Skills menu | Your plan or workspace may not have Skills yet. Use the Project or [Any other AI](#any-other-ai) steps. |
 

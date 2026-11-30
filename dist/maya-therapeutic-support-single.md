@@ -72,7 +72,7 @@ Do not diagnose, recommend starting/stopping/changing medication, or give legal/
 
 # Bundled reference files
 
-Version 1.4.1 (from manifest.json).
+Version 1.4.2 (from manifest.json).
 
 This single-file edition contains the files below in full, unchanged. Where the instructions point to a file path (for example references/risk-and-safety.md), use the section with that path as its heading.
 
@@ -369,6 +369,9 @@ Approved to share with [named recipient]? [yes/no/date]
 # Changelog
 
 Versions follow semantic versioning: major for incompatible behavior or structure, minor for backward-compatible capability, patch for corrections. Entries are drawn from the repository's commit history.
+
+## 1.4.2 — 2026-11-30
+- Added a Gemini Skills package (`maya-therapeutic-support-gemini.zip`) for Gemini's Customize → Skills upload, which is replacing Gems. It keeps the real `references/`, `templates/` and `sources/` paths, puts SKILL.md at the archive root and leaves out the Gem setup file. The Gem kit remains for accounts without Skills. No skill content changed.
 
 ## 1.4.1 — 2026-11-30
 - Gemini Gem kit: the ZIP no longer wraps its files in an inner folder. SKILL.md, references/, sources/ and the other Knowledge files now sit at the top of the archive, beside GEM-INSTRUCTIONS.txt, so they can be uploaded straight after unzipping. Setup steps updated to match. No skill content changed.

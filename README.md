@@ -30,7 +30,7 @@ Maya is an AI therapy tool you can talk to when life feels heavy, a relationship
 |---|---|
 | Claude (claude.ai, desktop, mobile) | [maya-therapeutic-support-claude.skill](https://github.com/realdoziedan/maya-therapeutic-support/releases/latest/download/maya-therapeutic-support-claude.skill) |
 | ChatGPT | [maya-therapeutic-support-chatgpt.zip](https://github.com/realdoziedan/maya-therapeutic-support/releases/latest/download/maya-therapeutic-support-chatgpt.zip) |
-| Gemini | [maya-therapeutic-support-gemini-gem.zip](https://github.com/realdoziedan/maya-therapeutic-support/releases/latest/download/maya-therapeutic-support-gemini-gem.zip) |
+| Gemini | [maya-therapeutic-support-gemini.zip](https://github.com/realdoziedan/maya-therapeutic-support/releases/latest/download/maya-therapeutic-support-gemini.zip) (Skills) or [Gem kit](https://github.com/realdoziedan/maya-therapeutic-support/releases/latest/download/maya-therapeutic-support-gemini-gem.zip) |
 | Claude Code or Codex | `npx skills add realdoziedan/maya-therapeutic-support --skill maya-therapeutic-support -g -a claude-code -a codex -y` |
 | Any other AI | [maya-therapeutic-support-any-ai.md](https://github.com/realdoziedan/maya-therapeutic-support/releases/latest/download/maya-therapeutic-support-any-ai.md) |
 
