@@ -75,6 +75,35 @@ def write_skill_zip(dest: Path, files):
             z.writestr(info, (ROOT / rel).read_bytes())
 
 
+def gemini_skill_md() -> bytes:
+    """SKILL.md for the Gemini Skills package: frontmatter reduced to name and
+    description (Gemini's importer is strict), body unchanged."""
+    text = (ROOT / "SKILL.md").read_text(encoding="utf-8")
+    m = re.match(r"---\n(.*?)\n---\n", text, re.S)
+    front, body = m.group(1), text[m.end():]
+    keep, current = [], None
+    for line in front.splitlines():
+        key = re.match(r"^([A-Za-z_-]+):", line)
+        if key:
+            current = key.group(1)
+        if current in ("name", "description"):
+            keep.append(line)
+    return ("---\n" + "\n".join(keep) + "\n---\n" + body).encode("utf-8")
+
+
+def write_gemini_skill_zip(dest: Path, files):
+    """A Gemini Skills upload: the skill's files at the archive root (no
+    wrapper folder), with the real references/, docs/ and templates/ paths
+    that SKILL.md cites."""
+    with zipfile.ZipFile(dest, "w", zipfile.ZIP_DEFLATED) as z:
+        for rel in files:
+            info = zipfile.ZipInfo(rel, FIXED_TIME)
+            info.compress_type = zipfile.ZIP_DEFLATED
+            info.external_attr = 0o644 << 16
+            data = gemini_skill_md() if rel == "SKILL.md" else (ROOT / rel).read_bytes()
+            z.writestr(info, data)
+
+
 def changelog_section(heading_prefix: str) -> str:
     text = (ROOT / CFG["changelog"]).read_text(encoding="utf-8")
     m = re.search(rf"^## {re.escape(heading_prefix)}\b.*?$(.*?)(?=^## |\Z)", text, re.M | re.S)
@@ -87,7 +116,8 @@ def notes(v: str, names) -> str:
         ("skill", "**Claude** (claude.ai, desktop and mobile apps)"),
         ("claude_zip", "Claude, if your app won't take the .skill file"),
         ("chatgpt", "**ChatGPT**"),
-        ("gemini", "**Gemini** (Gem kit)"),
+        ("gemini_skill", "**Gemini** (Skills)"),
+        ("gemini", "Gemini, if your account still uses Gems"),
         ("any_ai", "**Any other AI**, or to load it into a single chat"),
         ("guide", "Step-by-step guide for every platform"),
     ])
@@ -132,6 +162,7 @@ def main():
         "skill": f"{n}-claude.skill",
         "claude_zip": f"{n}-claude.zip",
         "chatgpt": f"{n}-chatgpt.zip",
+        "gemini_skill": f"{n}-gemini.zip",
         "gemini": f"{n}-gemini-gem.zip",
         "gemini_txt": f"{n}-gemini-gem-INSTRUCTIONS.txt",
         "any_ai": f"{n}-any-ai.md",
@@ -141,6 +172,7 @@ def main():
     assert "SKILL.md" in files
     for key in ("skill", "claude_zip", "chatgpt"):
         write_skill_zip(ASSETS / names[key], files)
+    write_gemini_skill_zip(ASSETS / names["gemini_skill"], files)
     gem = ROOT / CFG["gemini_kit"]
     shutil.copyfile(gem.with_suffix(".zip"), ASSETS / names["gemini"])
     shutil.copyfile(gem.parent / f"{gem.name}-INSTRUCTIONS.txt", ASSETS / names["gemini_txt"])
@@ -153,6 +185,13 @@ def main():
         listed = z.namelist()
         assert f"{n}/SKILL.md" in listed and len(listed) == len(files)
         assert z.read(f"{n}/SKILL.md") == (ROOT / "SKILL.md").read_bytes()
+    with zipfile.ZipFile(ASSETS / names["gemini_skill"]) as z:
+        listed = z.namelist()
+        assert "SKILL.md" in listed and len(listed) == len(files)
+        head = z.read("SKILL.md").decode("utf-8").split("\n---\n", 1)[0]
+        assert re.findall(r"^([A-Za-z_-]+):", head, re.M) == ["name", "description"], head
+        for target in re.findall(r"`((?:references|docs|templates)/[^`]+\.md)`", (ROOT / "SKILL.md").read_text()):
+            assert target in listed, f"SKILL.md cites {target}, missing from the Gemini package"
     print(f"{CFG['title']} {v}: {len(files)} files in the skill package")
     for p in sorted(ASSETS.iterdir()):
         print(f"  {p.name:55} {p.stat().st_size:>10,} bytes")
