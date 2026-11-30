@@ -2,6 +2,10 @@
 
 Versions follow semantic versioning: major for incompatible behavior or structure, minor for backward-compatible capability, patch for corrections. Entries are drawn from the repository's commit history.
 
+## 1.4.1 — 2026-11-30
+- Gemini Gem kit: the ZIP no longer wraps its files in an inner folder. SKILL.md, references/, sources/ and the other Knowledge files now sit at the top of the archive, beside GEM-INSTRUCTIONS.txt, so they can be uploaded straight after unzipping. Setup steps updated to match. No skill content changed.
+- Added per-platform release downloads (Claude, ChatGPT, Gemini, any AI) and a step-by-step install guide (INSTALL.md).
+
 ## 1.4.0 — 2026-11-27
 - Added "Opening a session" to SKILL.md: mutual introductions with the AI-tool disclosure, individual or couples session (with a private check-in for each partner before joint work), what the person wants to talk about, whether faith should be part of the session, and whether they want continuity with consent to stored records. Distress or risk in the first message takes priority over intake; returning users get a one-line recap.
 - Added a Gemini Gem kit (`dist/maya-gemini-gem.zip`): nine Gemini-supported files that keep the package structure within Gemini's 10-file limit, with setup instructions. `scripts/build_gemini_kit.py` builds it and the GitHub Action rebuilds it with the single file. Skill content is unchanged.

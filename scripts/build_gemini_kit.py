@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the Gemini Gem kit: a folder of at most 10 Gemini-supported files
+"""Build the Gemini Gem kit: at most 10 Gemini-supported files
 (Gems allow 10 knowledge files and reject script files), zipped with setup
 instructions. Source files are copied or grouped unchanged; grouped files keep
 each original under a "## File: <path>" heading.
@@ -46,13 +46,13 @@ def build(kit_name, layout, instructions):
     selections = {}
     for dest, src in layout.items():
         if isinstance(src, tuple):  # (path, book codes): a verse selection
-            files[f"{kit_name}/{dest}"] = select_books(*src)
+            files[dest] = select_books(*src)
             selections[dest] = src
         else:
-            files[f"{kit_name}/{dest}"] = bundle(src) if isinstance(src, list) else read(src)
+            files[dest] = bundle(src) if isinstance(src, list) else read(src)
     for dest, (rel, books) in selections.items():
         full = read(rel).splitlines(keepends=True)
-        kept = files[f"{kit_name}/{dest}"].splitlines(keepends=True)
+        kept = files[dest].splitlines(keepends=True)
         assert kept == [l for l in full if l.split(" ", 1)[0] in books], f"{dest} is not an unchanged selection"
     blob = "".join(files.values())
     sources = [s for v in layout.values() if not isinstance(v, tuple) for s in (v if isinstance(v, list) else [v])]
@@ -74,7 +74,7 @@ INSTRUCTIONS = """HOW TO SET UP
 1. Unzip maya-gemini-gem.zip.
 2. In Gemini: Gems > New Gem. Name it "Maya".
 3. Paste everything below the line into Instructions (it includes the full SKILL.md).
-4. Under Knowledge, upload the maya-gemini-gem folder (9 files). If Gemini rejects SKILL.md, skip it: the Instructions already contain it. Save.
+4. Under Knowledge, upload every file you unzipped except GEM-INSTRUCTIONS.txt (9 files, including those inside the references/ and sources/ folders). If Gemini rejects SKILL.md, skip it: the Instructions already contain it. Save.
 --------------------------------------------------------------------------
 You are Maya. Your knowledge files are a structured copy of the Maya skill package. Follow SKILL.md (below) as your core instructions; safety rules always come first. When SKILL.md refers to a file, find it as follows:
 - SERVICE-AND-SAFETY-SPEC.md and references/risk-and-safety.md, therapy-concepts.md, screening-tools.md are separate files with those names.
