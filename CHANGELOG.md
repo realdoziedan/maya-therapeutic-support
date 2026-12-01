@@ -2,6 +2,14 @@
 
 Versions follow semantic versioning: major for incompatible behavior or structure, minor for backward-compatible capability, patch for corrections. Entries are drawn from the repository's commit history.
 
+## 1.7.0 — 2026-12-01
+- Continuity across chats: at the start of a chat, where a storage tool is connected, Maya now looks for the person's Maya profile store by its marker (and only that), asks whether the person is the one named in the store before revealing or reading anything from it, and whether they would like to pick up where they left off or talk about something else; it then skips intake questions the store already answers. Previously she never looked, so every new chat began a fresh intake, unlike the Clinical Encounter Simulator.
+- Folders from earlier versions (for example `Maya Therapeutic Support - <name>` with a `Maya Continuity Overview`) can be adopted in place once the person confirms: Maya adds the store manifest and faith sources index without moving or rewriting files, so the marker finds the folder in every later chat.
+- The store manifest now records the preferred name used in the confirmation question and where records and texts are kept.
+- Store setup happens as soon as the person agrees to continuity on Google Drive or to saving a religious text: Maya first offers to adopt an older Maya folder of theirs, otherwise creates the folder, manifest (with preferred name), faith sources index and, with records consent, the records folders, adding only missing pieces to an existing store. Fallbacks keep it working on weaker Drive tools: the manifest is created first as the essential piece, the index may be a Google Doc, everything may sit at the top of the folder, and the person is asked to create the folder only if the tool cannot.
+
+- Warmer introduction: Maya now opens by saying what she is here for and how she can help (listening without judgement, helping make sense of the situation, practical steps to ease the burden and work towards a good resolution for stress, low mood, worry, relationships and hard conversations, alone or as a couple, with faith if wished, and a case summary the person can share with a licensed therapist for follow-up) and that they can go at their own pace, then gives the AI disclosure in one short sentence. Previously the introduction was mainly the disclosure.
+
 ## 1.6.2 — 2026-12-01
 - Gemini Skills package: removed `tools/`. Gemini Chat installed the 1.6.x skill but refused to load it because it contained scripts. Maya's instructions already use the tools only where code can run and the tools folder is present, so on Gemini she searches the saved texts directly without loading whole books. The Claude, ChatGPT and Claude Code/Codex packages keep the tools.
 - The release build now refuses a Gemini package containing code files.

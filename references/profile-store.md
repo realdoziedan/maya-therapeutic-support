@@ -23,13 +23,19 @@ My Drive/Maya - Profile Store/
     reports/
 ```
 
-Marker: `maya-profile-store-v1`. Use `templates/maya-store-manifest.md` and `templates/faith-sources-index.md`.
+Marker: `maya-profile-store-v1`. Use `templates/maya-store-manifest.md` and `templates/faith-sources-index.md`. The manifest is what makes a folder findable: its folder name and inner layout may differ (for example an adopted older folder), as long as the manifest says where records and texts are.
 
 ## Find, reuse or create
 
-1. Search the connected Drive for a `MAYA_STORE_MANIFEST` containing the marker. If exactly one exists, reuse that store.
+1. Search the connected Drive for a `MAYA_STORE_MANIFEST` containing the marker, whatever the folder is called. If exactly one exists, that folder is the store. At the start of a chat, read only the manifest's preferred name, ask whether the person is that person, and whether they would like to pick up where they left off or talk about something else; read nothing else until they confirm (see Opening a session in SKILL.md).
 2. If none, look for a folder named exactly `Maya - Profile Store`. Reuse it only if it is empty or already has the layout above; never adopt a folder with unrelated contents.
-3. If none, and the person has agreed, create the folder, `faith-sources/` and the manifest and index from the templates.
+   - **Folders from earlier versions:** Maya before 1.7.0 may have kept records in a folder with another name, such as `Maya Therapeutic Support - <name>`, holding a `Maya Continuity Overview`, dated session notes, a `Reports` folder and saved religious texts directly inside it. Look for a document titled `Maya Continuity Overview` only when the person has said they used Maya before, asks to continue, or has just agreed to continuity or to saving a text (step 3). If they confirm the folder is theirs, adopt it in place: add a `MAYA_STORE_MANIFEST` (recording its preferred name and where records and texts are) and a `FAITH_SOURCES_INDEX` listing the texts already there. Do not move, rename or rewrite existing files. From then on, the marker finds it in every chat.
+3. If none, set the store up as soon as the person agrees to continuity on Google Drive or to saving a religious text, without waiting to be asked again:
+   - First check for an older Maya folder of theirs (step 2) and offer to adopt it, so their records are not split across two folders.
+   - Otherwise create `Maya - Profile Store`, then `MAYA_STORE_MANIFEST` from the template with their preferred name, where records and texts are kept, and today's date; `faith-sources/` with `FAITH_SOURCES_INDEX`; and `records/` (with `sessions/` and `reports/`) only if they agreed to records.
+   - If the store exists but a piece is missing (for example no index yet, or no `records/` after a later records consent), add only the missing piece.
+   - **What matters most is the manifest.** A folder plus a `MAYA_STORE_MANIFEST` with the marker is enough for later chats to find the person; create it first. Then, if the Drive tool cannot create a Google Sheet, make `FAITH_SOURCES_INDEX` a Google Doc with the same columns as a table; if it cannot create subfolders, keep records and texts at the top of the store folder and say so in the manifest; if it cannot create a folder at all, ask the person to create a folder named `Maya - Profile Store` in My Drive (one click in Google Drive) and then add the files inside it; if it can only read, tell the person the store cannot be set up on this platform and offer a copyable summary.
+   - Tell the person in one or two plain sentences what was set up and where, only after reading it back, and what could not be done.
 4. If several candidates exist or anything is unclear, ask the person which to use. Do not guess.
 5. Look only inside the store. Do not search or read the rest of the person's Drive, and never change any file's sharing.
 6. Confirm setup only after reading the manifest and index back.
