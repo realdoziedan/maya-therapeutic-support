@@ -9,6 +9,7 @@ Asset names carry no version number, so the links
 https://github.com/<owner>/<repo>/releases/latest/download/<asset>
 always point to the newest release.
 """
+import importlib.util
 import json
 import re
 import shutil
@@ -22,6 +23,7 @@ CFG = json.loads((ROOT / "release.json").read_text(encoding="utf-8"))
 OUT = ROOT / "release"
 ASSETS = OUT / "assets"
 FIXED_TIME = (2026, 1, 1, 0, 0, 0)
+GEMINI_MAX_BYTES = 2_300_000  # uncompressed; 2.0 MB and 2.23 MB packages tested in Gemini, 5.2 MB failed
 
 
 def version() -> str:
@@ -95,12 +97,22 @@ def write_gemini_skill_zip(dest: Path, files):
     """A Gemini Skills upload: the skill's files at the archive root (no
     wrapper folder), with the real references/, docs/ and templates/ paths
     that SKILL.md cites."""
+    contents = {rel: gemini_skill_md() if rel == "SKILL.md" else (ROOT / rel).read_bytes() for rel in files}
+    if CFG.get("gemini_transform"):  # optional per-repo adjustment, e.g. to fit Gemini's size limit
+        spec = importlib.util.spec_from_file_location("gemini_transform", ROOT / CFG["gemini_transform"])
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        contents = module.transform(contents)
+    # Gemini refused an HTML file in a skill, and refused a skill carrying about 5 MB
+    # of text while one of about 2 MB installed.
+    assert not [r for r in contents if r.lower().endswith((".htm", ".html"))], "Gemini Skills reject HTML files"
+    total = sum(map(len, contents.values()))
+    assert total <= GEMINI_MAX_BYTES, f"Gemini package is {total:,} bytes; keep it under {GEMINI_MAX_BYTES:,} (5.2 MB failed to install)"
     with zipfile.ZipFile(dest, "w", zipfile.ZIP_DEFLATED) as z:
-        for rel in files:
+        for rel, data in sorted(contents.items()):
             info = zipfile.ZipInfo(rel, FIXED_TIME)
             info.compress_type = zipfile.ZIP_DEFLATED
             info.external_attr = 0o644 << 16
-            data = gemini_skill_md() if rel == "SKILL.md" else (ROOT / rel).read_bytes()
             z.writestr(info, data)
 
 

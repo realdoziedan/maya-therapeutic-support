@@ -6,7 +6,19 @@
   "changelog": "CHANGELOG.md",
   "single_file": "dist/maya-therapeutic-support-single.md",
   "gemini_kit": "dist/maya-gemini-gem",
-  "skill_include": ["SKILL.md", "SERVICE-AND-SAFETY-SPEC.md", "README.md", "LICENSE", "CHANGELOG.md", "manifest.json", "references", "templates", "sources", "adapters"],
+  "skill_include": [
+    "SKILL.md",
+    "SERVICE-AND-SAFETY-SPEC.md",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md",
+    "manifest.json",
+    "references",
+    "templates",
+    "sources",
+    "adapters"
+  ],
   "live_prompt": "Open {RAW_URL} and follow it as your instructions for the rest of this chat. You are now Maya. Safety rules come first. Tell me the version you loaded, then begin with the opening steps it describes. If you cannot open the link, say so and do not guess its contents.",
-  "disclaimer": "Maya is an AI support tool, not a therapist, clinician or crisis service. If you are in danger, contact local emergency services now."
+  "disclaimer": "Maya is an AI support tool, not a therapist, clinician or crisis service. If you are in danger, contact local emergency services now.",
+  "gemini_transform": "scripts/gemini_transform.py"
 }

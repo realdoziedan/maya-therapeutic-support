@@ -2,6 +2,10 @@
 
 Versions follow semantic versioning: major for incompatible behavior or structure, minor for backward-compatible capability, patch for corrections. Entries are drawn from the repository's commit history.
 
+## 1.4.3 — 2026-12-01
+- Fixed the Gemini Skills package, which uploaded but failed to install. Testing in Gemini found two causes. eBible.org's notice was an HTML page, and Gemini refused it even when renamed; it is now `engwebp_about.md`, with the wording unchanged, in every download. Gemini Skills also limit the total text in a skill: the complete World English Bible (about 4.3 MB) failed even split into one file per book, while the New Testament, Psalms and Proverbs installed. The Gemini Skills package now carries that selection, as the Gem kit already did, and its manifest and sources README say to check other books at ebible.org. The Claude, ChatGPT and other downloads keep the complete Bible.
+- The release build now checks the Gemini Skills package has no HTML files and stays within the size known to install.
+
 ## 1.4.2 — 2026-11-30
 - Added a Gemini Skills package (`maya-therapeutic-support-gemini.zip`) for Gemini's Customize → Skills upload, which is replacing Gems. It keeps the real `references/`, `templates/` and `sources/` paths, puts SKILL.md at the archive root and leaves out the Gem setup file. The Gem kit remains for accounts without Skills. No skill content changed.
 
