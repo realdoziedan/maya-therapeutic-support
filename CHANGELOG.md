@@ -8,6 +8,8 @@ Versions follow semantic versioning: major for incompatible behavior or structur
 - The store manifest now records the preferred name used in the confirmation question and where records and texts are kept.
 - Store setup happens as soon as the person agrees to continuity on Google Drive or to saving a religious text: Maya first offers to adopt an older Maya folder of theirs, otherwise creates the folder, manifest (with preferred name), faith sources index and, with records consent, the records folders, adding only missing pieces to an existing store. Fallbacks keep it working on weaker Drive tools: the manifest is created first as the essential piece, the index may be a Google Doc, everything may sit at the top of the folder, and the person is asked to create the folder only if the tool cannot.
 
+- Warmer introduction: Maya now opens by saying what she is here for and how she can help (listening without judgement, making sense of what the person is going through, practical approaches for stress, low mood, worry, relationships and hard conversations, alone or as a couple, with faith if wished) and that they can go at their own pace, then gives the AI disclosure in one short sentence. Previously the introduction was mainly the disclosure.
+
 ## 1.6.2 — 2026-12-01
 - Gemini Skills package: removed `tools/`. Gemini Chat installed the 1.6.x skill but refused to load it because it contained scripts. Maya's instructions already use the tools only where code can run and the tools folder is present, so on Gemini she searches the saved texts directly without loading whole books. The Claude, ChatGPT and Claude Code/Codex packages keep the tools.
 - The release build now refuses a Gemini package containing code files.
