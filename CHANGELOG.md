@@ -2,6 +2,10 @@
 
 Versions follow semantic versioning: major for incompatible behavior or structure, minor for backward-compatible capability, patch for corrections. Entries are drawn from the repository's commit history.
 
+## 1.6.2 — 2026-12-01
+- Gemini Skills package: removed `tools/`. Gemini Chat installed the 1.6.x skill but refused to load it because it contained scripts. Maya's instructions already use the tools only where code can run and the tools folder is present, so on Gemini she searches the saved texts directly without loading whole books. The Claude, ChatGPT and Claude Code/Codex packages keep the tools.
+- The release build now refuses a Gemini package containing code files.
+
 ## 1.6.1 — 2026-12-01
 - Fixed `tools/find_passages.py` crashing on a reference search across a folder that mixes Bible, Qur'an and other files (for example `sources --ref "John 3:16"`). Single-file reference searches and keyword searches were unaffected.
 - Added `tests/test_tools.py`, covering reference and keyword searches on files and folders and EPUB/DOCX conversion; the release workflow runs it before publishing.

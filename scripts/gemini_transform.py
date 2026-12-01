@@ -1,4 +1,4 @@
-"""Adjust the Gemini Skills package for Gemini's limit on total skill text.
+"""Adjust the Gemini Skills package for Gemini's limits: no code files, and a cap on total skill text.
 
 Gemini Skills refused Maya with the complete World English Bible (about
 4.3 MB of text), even split into one file per book, but installed it with the
@@ -32,6 +32,11 @@ NOTE = (
 
 
 def transform(files):
+    # Gemini Chat installs a skill containing scripts but refuses to load it, so the
+    # Gemini package leaves tools/ out. SKILL.md already uses the tools only where
+    # code can run and the tools folder is present.
+    for rel in [r for r in files if r.startswith("tools/")]:
+        del files[rel]
     lines = files[BIBLE].decode("utf-8").splitlines(keepends=True)
     kept = [l for l in lines if l.split(" ", 1)[0] in BOOKS]
     assert kept and all(l in lines for l in kept)
@@ -41,6 +46,7 @@ def transform(files):
         if entry["path"] == BIBLE:
             entry["purpose"] = ("World English Bible (public domain): New Testament, Psalms and Proverbs only "
                                 "in the Gemini edition; check other books at https://ebible.org/web/")
+    manifest["files"] = [e for e in manifest["files"] if not e["path"].startswith("tools/")]
     files["manifest.json"] = (json.dumps(manifest, indent=2, ensure_ascii=False) + "\n").encode("utf-8")
     files[CHRISTIAN_README] = files[CHRISTIAN_README] + NOTE.encode("utf-8")
     return files

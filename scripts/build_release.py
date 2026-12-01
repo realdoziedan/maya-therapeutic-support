@@ -106,6 +106,8 @@ def write_gemini_skill_zip(dest: Path, files):
     # Gemini refused an HTML file in a skill, and refused a skill carrying about 5 MB
     # of text while one of about 2 MB installed.
     assert not [r for r in contents if r.lower().endswith((".htm", ".html"))], "Gemini Skills reject HTML files"
+    code = [r for r in contents if r.lower().endswith((".py", ".sh", ".js", ".ts", ".rb", ".pl", ".ps1", ".bat"))]
+    assert not code, f"Gemini Chat will not load a skill containing code: {code}"
     total = sum(map(len, contents.values()))
     assert total <= GEMINI_MAX_BYTES, f"Gemini package is {total:,} bytes; keep it under {GEMINI_MAX_BYTES:,} (5.2 MB failed to install)"
     with zipfile.ZipFile(dest, "w", zipfile.ZIP_DEFLATED) as z:
@@ -199,7 +201,7 @@ def main():
         assert z.read(f"{n}/SKILL.md") == (ROOT / "SKILL.md").read_bytes()
     with zipfile.ZipFile(ASSETS / names["gemini_skill"]) as z:
         listed = z.namelist()
-        assert "SKILL.md" in listed and len(listed) == len(files)
+        assert "SKILL.md" in listed and set(listed) <= set(files)  # a transform may leave files out
         head = z.read("SKILL.md").decode("utf-8").split("\n---\n", 1)[0]
         assert re.findall(r"^([A-Za-z_-]+):", head, re.M) == ["name", "description"], head
         for target in re.findall(r"`((?:references|docs|templates)/[^`]+\.md)`", (ROOT / "SKILL.md").read_text()):
