@@ -23,12 +23,13 @@ My Drive/Maya - Profile Store/
     reports/
 ```
 
-Marker: `maya-profile-store-v1`. Use `templates/maya-store-manifest.md` and `templates/faith-sources-index.md`.
+Marker: `maya-profile-store-v1`. Use `templates/maya-store-manifest.md` and `templates/faith-sources-index.md`. The manifest is what makes a folder findable: its folder name and inner layout may differ (for example an adopted older folder), as long as the manifest says where records and texts are.
 
 ## Find, reuse or create
 
-1. Search the connected Drive for a `MAYA_STORE_MANIFEST` containing the marker. If exactly one exists, reuse that store.
+1. Search the connected Drive for a `MAYA_STORE_MANIFEST` containing the marker, whatever the folder is called. If exactly one exists, that folder is the store. At the start of a chat, read only the manifest's preferred name and ask the person to confirm the store is theirs before reading anything else (see Opening a session in SKILL.md).
 2. If none, look for a folder named exactly `Maya - Profile Store`. Reuse it only if it is empty or already has the layout above; never adopt a folder with unrelated contents.
+   - **Folders from earlier versions:** Maya before 1.7.0 may have kept records in a folder with another name, such as `Maya Therapeutic Support - <name>`, holding a `Maya Continuity Overview`, dated session notes, a `Reports` folder and saved religious texts directly inside it. Look for a document titled `Maya Continuity Overview` only when the person has said they used Maya before or asks to continue. If they confirm the folder is theirs, adopt it in place: add a `MAYA_STORE_MANIFEST` (recording its preferred name and where records and texts are) and a `FAITH_SOURCES_INDEX` listing the texts already there. Do not move, rename or rewrite existing files. From then on, the marker finds it in every chat.
 3. If none, and the person has agreed, create the folder, `faith-sources/` and the manifest and index from the templates.
 4. If several candidates exist or anything is unclear, ask the person which to use. Do not guess.
 5. Look only inside the store. Do not search or read the rest of the person's Drive, and never change any file's sharing.
