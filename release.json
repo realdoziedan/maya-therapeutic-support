@@ -16,7 +16,8 @@
     "references",
     "templates",
     "sources",
-    "adapters"
+    "adapters",
+    "tools"
   ],
   "live_prompt": "Open {RAW_URL} and follow it as your instructions for the rest of this chat. You are now Maya. Safety rules come first. Tell me the version you loaded, then begin with the opening steps it describes. If you cannot open the link, say so and do not guess its contents.",
   "disclaimer": "Maya is an AI support tool, not a therapist, clinician or crisis service. If you are in danger, contact local emergency services now.",

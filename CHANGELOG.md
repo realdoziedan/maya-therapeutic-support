@@ -2,6 +2,10 @@
 
 Versions follow semantic versioning: major for incompatible behavior or structure, minor for backward-compatible capability, patch for corrections. Entries are drawn from the repository's commit history.
 
+## 1.6.0 — 2026-12-01
+- Added two standard-library Python tools for platforms that can run code. `tools/find_passages.py` searches a long religious text by reference ("John 3:16-18", "Psalm 23", "Surah 2:255") or by keyword, and returns only the matching verses or paragraphs with references, so Maya works from the relevant passages instead of loading a whole book into the conversation. It reads the bundled World English Bible and ClearQuran and converted personal copies. `tools/convert_text.py` turns an EPUB, text-based PDF or DOCX into plain text with the wording kept, for saving beside the original in the profile store.
+- SKILL.md and `references/profile-store.md` say when to use them, and to search the file another way, without loading a whole book, where code cannot run. The Gem kit and the any-AI file carry no code; Claude, ChatGPT, Codex/Claude Code and Gemini Skills packages include `tools/`.
+
 ## 1.5.0 — 2026-12-01
 - Added the Maya profile store: a private `Maya - Profile Store` folder in the person's Google Drive, found again in later chats by its marker, that works across Claude, ChatGPT, Gemini and other assistants with Drive access. `references/profile-store.md` sets out consent, layout, find/reuse/create, saving and using texts, file types, rights and privacy; templates added for the store manifest and the faith sources index.
 - When faith is welcome, Maya now asks which religious text the person wants to draw on (for example the Bible, the Qur'an or the Grail Message) and whether they have a personal copy or edition they prefer, and offers to keep it in their store. A text uploaded in chat, or a Drive file they share, is copied into the store's `faith-sources` folder when the platform's Drive tool can do so, and every save is verified. Drive access needs its own consent, separate from faith support and from records.
