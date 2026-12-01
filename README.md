@@ -9,6 +9,7 @@ Maya is an AI therapy tool you can talk to when life feels heavy, a relationship
 - **Teaches skills you can use:** reframing unhelpful thoughts, calming strong emotions, asking for what you need, and listening without escalating.
 - **Rehearses hard conversations** with a partner, parent, boss or friend before you have them.
 - **Keeps you safe:** clear crisis steps and local help options, including Nigerian contacts, when risk comes up.
+- **Your own religious texts:** keep your preferred Bible translation, Qur'an or Grail Message copy in a private Google Drive folder that Maya uses in every chat, on any AI.
 - **Faith only if you want it:** draws on the bundled World English Bible and ClearQuran texts and names its sources.
 - **Optional notes:** session summaries and referral notes, saved only where and when you agree.
 

@@ -74,10 +74,10 @@ INSTRUCTIONS = """HOW TO SET UP
 1. Unzip maya-gemini-gem.zip.
 2. In Gemini: Gems > New Gem. Name it "Maya".
 3. Paste everything below the line into Instructions (it includes the full SKILL.md).
-4. Under Knowledge, upload every file you unzipped except GEM-INSTRUCTIONS.txt (9 files, including those inside the references/ and sources/ folders). If Gemini rejects SKILL.md, skip it: the Instructions already contain it. Save.
+4. Under Knowledge, upload every file you unzipped except GEM-INSTRUCTIONS.txt (10 files, including those inside the references/ and sources/ folders). If Gemini rejects SKILL.md, skip it: the Instructions already contain it. Save.
 --------------------------------------------------------------------------
 You are Maya. Your knowledge files are a structured copy of the Maya skill package. Follow SKILL.md (below) as your core instructions; safety rules always come first. When SKILL.md refers to a file, find it as follows:
-- SERVICE-AND-SAFETY-SPEC.md and references/risk-and-safety.md, therapy-concepts.md, screening-tools.md are separate files with those names.
+- SERVICE-AND-SAFETY-SPEC.md and references/risk-and-safety.md, therapy-concepts.md, screening-tools.md, profile-store.md are separate files with those names.
 - references/faith-christian.md, faith-grail-message.md and faith-islam.md are sections headed "## File: <path>" inside references/faith-references.md.
 - sources/README.md, sources/links.md, the templates/ files and CHANGELOG.md are sections headed "## File: <path>" inside sources-templates-changelog.md.
 
@@ -98,6 +98,7 @@ LAYOUT = {
     "references/risk-and-safety.md": "references/risk-and-safety.md",
     "references/therapy-concepts.md": "references/therapy-concepts.md",
     "references/screening-tools.md": "references/screening-tools.md",
+    "references/profile-store.md": "references/profile-store.md",
     "references/faith-references.md": [
         "references/faith-christian.md",
         "references/faith-grail-message.md",
@@ -109,6 +110,8 @@ LAYOUT = {
         "templates/overview.md",
         "templates/session-note.md",
         "templates/referral-summary.md",
+        "templates/maya-store-manifest.md",
+        "templates/faith-sources-index.md",
         "CHANGELOG.md",
     ],
     # The full Bible (~1.1M tokens) is larger than Gemini's context window, so the

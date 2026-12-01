@@ -1,6 +1,6 @@
 {
   "name": "maya-therapeutic-support",
-  "version": "1.4.3",
+  "version": "1.5.0",
   "entrypoint": "SKILL.md",
   "files": [
     {
@@ -44,6 +44,11 @@
       "load": "by consent"
     },
     {
+      "path": "references/profile-store.md",
+      "purpose": "Private Google Drive store for the person's religious texts and records",
+      "load": "when faith sources or Drive records are discussed"
+    },
+    {
       "path": "templates/overview.md",
       "purpose": "Living continuity overview",
       "load": "after record consent"
@@ -57,6 +62,16 @@
       "path": "templates/referral-summary.md",
       "purpose": "Referral report draft",
       "load": "on request"
+    },
+    {
+      "path": "templates/maya-store-manifest.md",
+      "purpose": "Marker document for the Maya profile store",
+      "load": "after store consent"
+    },
+    {
+      "path": "templates/faith-sources-index.md",
+      "purpose": "Index of the person's saved religious texts",
+      "load": "after store consent"
     },
     {
       "path": "sources/README.md",

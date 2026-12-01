@@ -21,11 +21,14 @@ FILES = [
     "references/faith-christian.md",
     "references/faith-grail-message.md",
     "references/faith-islam.md",
+    "references/profile-store.md",
     "sources/README.md",
     "sources/links.md",
     "templates/overview.md",
     "templates/session-note.md",
     "templates/referral-summary.md",
+    "templates/maya-store-manifest.md",
+    "templates/faith-sources-index.md",
     "CHANGELOG.md",
 ]
 
