@@ -68,7 +68,7 @@ The ZIP holds `SKILL.md` at its top level, with the `references`, `templates` an
 1. Download [maya-therapeutic-support-gemini-gem.zip](https://github.com/realdoziedan/maya-therapeutic-support/releases/latest/download/maya-therapeutic-support-gemini-gem.zip) and unzip it. (Windows: right-click → **Extract All**. Mac: double-click it.)
 2. In Gemini, open **Gems → New Gem**. Name it "Maya".
 3. Open `GEM-INSTRUCTIONS.txt` from the unzipped folder. Copy everything **below the dashed line** and paste it into the Gem's **Instructions** box.
-4. Under **Knowledge**, upload every file you unzipped except `GEM-INSTRUCTIONS.txt`: 9 files, including the ones inside the `references` and `sources` folders. If Gemini rejects `SKILL.md`, skip it; the Instructions already contain it.
+4. Under **Knowledge**, upload every file you unzipped except `GEM-INSTRUCTIONS.txt`: 10 files, including the ones inside the `references` and `sources` folders. If Gemini rejects `SKILL.md`, skip it; the Instructions already contain it.
 5. Click **Save**, open the Gem, and paste a [starter prompt](#starter-prompts).
 
 No Skills or Gems on your account? Use the [Any other AI](#any-other-ai) steps in a normal Gemini chat.

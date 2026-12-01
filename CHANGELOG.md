@@ -2,6 +2,11 @@
 
 Versions follow semantic versioning: major for incompatible behavior or structure, minor for backward-compatible capability, patch for corrections. Entries are drawn from the repository's commit history.
 
+## 1.5.0 — 2026-12-01
+- Added the Maya profile store: a private `Maya - Profile Store` folder in the person's Google Drive, found again in later chats by its marker, that works across Claude, ChatGPT, Gemini and other assistants with Drive access. `references/profile-store.md` sets out consent, layout, find/reuse/create, saving and using texts, file types, rights and privacy; templates added for the store manifest and the faith sources index.
+- When faith is welcome, Maya now asks which religious text the person wants to draw on (for example the Bible, the Qur'an or the Grail Message) and whether they have a personal copy or edition they prefer, and offers to keep it in their store. A text uploaded in chat, or a Drive file they share, is copied into the store's `faith-sources` folder when the platform's Drive tool can do so, and every save is verified. Drive access needs its own consent, separate from faith support and from records.
+- Session records saved to Google Drive now go in the store's `records` folder. Returning people with saved texts are not asked for them again.
+
 ## 1.4.3 — 2026-12-01
 - Fixed the Gemini Skills package, which uploaded but failed to install. Testing in Gemini found two causes. eBible.org's notice was an HTML page, and Gemini refused it even when renamed; it is now `engwebp_about.md`, with the wording unchanged, in every download. Gemini Skills also limit the total text in a skill: the complete World English Bible (about 4.3 MB) failed even split into one file per book, while the New Testament, Psalms and Proverbs installed. The Gemini Skills package now carries that selection, as the Gem kit already did, and its manifest and sources README say to check other books at ebible.org. The Claude, ChatGPT and other downloads keep the complete Bible.
 - The release build now checks the Gemini Skills package has no HTML files and stays within the size known to install.

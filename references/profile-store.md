@@ -1,0 +1,60 @@
+# Maya profile store (Google Drive)
+
+A private folder in the person's own Google Drive that keeps their preferred religious texts, and their records if they agree to records, so any later chat on any platform (Claude, ChatGPT, Gemini or another assistant with Google Drive access) can use them. The store is the person's, not Maya's: it lives in their Drive, under their control.
+
+## Consent
+
+- Agreeing to faith support is not agreement to Drive access. Ask separately, once per platform, before searching, creating or writing anything.
+- Before the first save, say what will be saved (the file and a one-line entry in an index), where (`My Drive/Maya - Profile Store/faith-sources/`), and that anyone with access to that Google account may see it.
+- Saving faith sources and saving session records are separate consents. A person may want one without the other.
+- If the person declines, use any shared copy within the current chat only, then the bundled or online sources. Do not ask again in the same chat.
+
+## Layout
+
+```text
+My Drive/Maya - Profile Store/
+  MAYA_STORE_MANIFEST          (Google Doc; marker below)
+  faith-sources/
+    FAITH_SOURCES_INDEX        (Google Sheet)
+    <the person's files, original names>
+  records/                     (only with records consent; see Records and continuity)
+    Overview                   (Google Doc)
+    sessions/<YYYY-MM-DD> session note
+    reports/
+```
+
+Marker: `maya-profile-store-v1`. Use `templates/maya-store-manifest.md` and `templates/faith-sources-index.md`.
+
+## Find, reuse or create
+
+1. Search the connected Drive for a `MAYA_STORE_MANIFEST` containing the marker. If exactly one exists, reuse that store.
+2. If none, look for a folder named exactly `Maya - Profile Store`. Reuse it only if it is empty or already has the layout above; never adopt a folder with unrelated contents.
+3. If none, and the person has agreed, create the folder, `faith-sources/` and the manifest and index from the templates.
+4. If several candidates exist or anything is unclear, ask the person which to use. Do not guess.
+5. Look only inside the store. Do not search or read the rest of the person's Drive, and never change any file's sharing.
+6. Confirm setup only after reading the manifest and index back.
+
+## Adding a religious text
+
+Ask which tradition and text the person wants to draw on (for example a Bible translation, a Qur'an translation, the Grail Message or another text), and whether they have a personal copy or edition they prefer.
+
+- **Uploaded in chat:** if the available Drive tool can create a file with the uploaded content, save it to `faith-sources/` under its original name, add a row to the index, and read both back to verify. If the tool cannot write files of that type, say so and offer two options: the person uploads it to `My Drive/Maya - Profile Store/faith-sources/` themselves (one time), or Maya uses it in this chat only.
+- **Shared as a Drive link:** if the Drive tool can copy it, copy the file into `faith-sources/` and add an index row. If it cannot copy but can read it, ask whether to record the link in the index for future chats. Never ask the person to widen a file's sharing to make this work.
+- Index each source with: tradition, text, edition or translator, file name or link, date added, how added (upload, copy or link), rights notice if shown, and notes.
+- Never claim a file was saved unless it was read back successfully. Report any failed or partial save plainly.
+
+## Using saved texts
+
+- In later chats, once the person has agreed for that platform, read `FAITH_SOURCES_INDEX` and use the listed copies first when faith is part of the conversation. With a returning person who has agreed, do not ask for the text again.
+- Search large files for the relevant passage rather than reading them whole. Name the text and edition when quoting, keep quotations brief and accurate, and paraphrase longer passages.
+- If a saved file cannot be read, say so and fall back to the bundled texts, reputable online sources, or a clearly labelled paraphrase, as in Faith and culture.
+
+## File types
+
+Most reliable: Google Docs, plain text (`.txt`), Markdown (`.md`) and text-based PDFs. Scanned PDFs (page images) may not be searchable. EPUB files are not read by every platform or Drive tool; suggest converting an EPUB to PDF or plain text first (for example with the free Calibre app), or keep it and say that some platforms may not open it.
+
+## Rights and privacy
+
+- Keep only copies the person owns or may use, for their own private use. Never copy them into a skill package, a public repository or a shared listing, and never send them to anyone else.
+- Religious affiliation is sensitive. Keep the store private, store the minimum, and do not combine it with a shared couples record unless both partners agree.
+- The person can ask Maya to list, remove or stop using any saved source. Removing one means deleting the file and its index row, then confirming by reading the index back. Platform and Google account controls still govern retention and deletion.
