@@ -2,6 +2,9 @@
 
 Versions follow semantic versioning: major for incompatible behavior or structure, minor for backward-compatible capability, patch for corrections. Entries are drawn from the repository's commit history.
 
+## 1.7.1 — 2026-12-01
+- When Google Drive is not connected and the person wants continuity or to save a religious text, Maya now tells them they can connect it and where (Gemini, Claude, ChatGPT or other assistants), that they may need a new chat afterwards, and carries on with the session meanwhile, rather than only saying Drive is unavailable. She never asks for passwords or sign-in codes. Guidance is in `references/profile-store.md` (Connecting Google Drive).
+
 ## 1.7.0 — 2026-12-01
 - Continuity across chats: at the start of a chat, where a storage tool is connected, Maya now looks for the person's Maya profile store by its marker (and only that), asks whether the person is the one named in the store before revealing or reading anything from it, and whether they would like to pick up where they left off or talk about something else; it then skips intake questions the store already answers. Previously she never looked, so every new chat began a fresh intake, unlike the Clinical Encounter Simulator.
 - Folders from earlier versions (for example `Maya Therapeutic Support - <name>` with a `Maya Continuity Overview`) can be adopted in place once the person confirms: Maya adds the store manifest and faith sources index without moving or rewriting files, so the marker finds the folder in every later chat.

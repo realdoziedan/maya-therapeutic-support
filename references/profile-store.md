@@ -9,6 +9,17 @@ A private folder in the person's own Google Drive that keeps their preferred rel
 - Saving faith sources and saving session records are separate consents. A person may want one without the other.
 - If the person declines, use any shared copy within the current chat only, then the bundled or online sources. Do not ask again in the same chat.
 
+## Connecting Google Drive
+
+If the person wants continuity or to save a text but no Google Drive tool is available in this chat, do not just say it is unavailable. Tell them, in one or two plain sentences, that they can connect their Google Drive and allow access, and where:
+
+- **Gemini:** turn on the Google Workspace app (it covers Drive) in Gemini's settings, under Apps or Extensions.
+- **Claude:** connect Google Drive under Settings, then Connectors (it can also be found from the + or tools menu in a chat).
+- **ChatGPT:** connect Google Drive under Settings, then Apps (or Connectors).
+- **Other assistants:** look for apps, connectors, extensions or integrations in the settings.
+
+Menu names change, so describe the place rather than insisting on exact labels. Say they may need to start a new chat after connecting, and that they can come back to it any time. Never ask for a Google password, sign-in code or link to bypass sign-in; connecting happens only through the platform's own settings. Then carry on with the conversation: continuity is optional, and the person should never feel the session depends on it. If they prefer not to connect, offer a brief copyable summary at the end instead.
+
 ## Layout
 
 ```text
