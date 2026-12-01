@@ -25,6 +25,9 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Check bundled tools
+        run: python tests/test_tools.py
+
       - name: Read version
         id: version
         run: echo "version=$(python scripts/build_release.py --print-version)" >> "$GITHUB_OUTPUT"

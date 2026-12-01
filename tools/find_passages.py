@@ -155,12 +155,12 @@ def main():
 
     found, shown = 0, []
     for path in files_from(a.paths):
-        for ref, text, kind in units(path):
-            ok = wanted(ref, kind) if a.ref else wanted(ref, kind, text)
+        for ref, text, unit_kind in units(path):
+            ok = wanted(ref, unit_kind) if a.ref else wanted(ref, unit_kind, text)
             if ok:
                 found += 1
                 if len(shown) < a.max:
-                    shown.append(f"{label(ref, kind, path)} [{path.name}]: {text}")
+                    shown.append(f"{label(ref, unit_kind, path)} [{path.name}]: {text}")
     for line in shown:
         print(line)
     more = f"; showing the first {len(shown)} (use --max to see more, or narrow the search)" if found > len(shown) else ""

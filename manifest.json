@@ -1,6 +1,6 @@
 {
   "name": "maya-therapeutic-support",
-  "version": "1.6.0",
+  "version": "1.6.1",
   "entrypoint": "SKILL.md",
   "files": [
     {
