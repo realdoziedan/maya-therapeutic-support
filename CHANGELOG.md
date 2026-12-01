@@ -2,6 +2,10 @@
 
 Versions follow semantic versioning: major for incompatible behavior or structure, minor for backward-compatible capability, patch for corrections. Entries are drawn from the repository's commit history.
 
+## 1.6.1 — 2026-12-01
+- Fixed `tools/find_passages.py` crashing on a reference search across a folder that mixes Bible, Qur'an and other files (for example `sources --ref "John 3:16"`). Single-file reference searches and keyword searches were unaffected.
+- Added `tests/test_tools.py`, covering reference and keyword searches on files and folders and EPUB/DOCX conversion; the release workflow runs it before publishing.
+
 ## 1.6.0 — 2026-12-01
 - Added two standard-library Python tools for platforms that can run code. `tools/find_passages.py` searches a long religious text by reference ("John 3:16-18", "Psalm 23", "Surah 2:255") or by keyword, and returns only the matching verses or paragraphs with references, so Maya works from the relevant passages instead of loading a whole book into the conversation. It reads the bundled World English Bible and ClearQuran and converted personal copies. `tools/convert_text.py` turns an EPUB, text-based PDF or DOCX into plain text with the wording kept, for saving beside the original in the profile store.
 - SKILL.md and `references/profile-store.md` say when to use them, and to search the file another way, without loading a whole book, where code cannot run. The Gem kit and the any-AI file carry no code; Claude, ChatGPT, Codex/Claude Code and Gemini Skills packages include `tools/`.
