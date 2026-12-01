@@ -34,6 +34,8 @@ Marker: `maya-profile-store-v1`. Use `templates/maya-store-manifest.md` and `tem
    - First check for an older Maya folder of theirs (step 2) and offer to adopt it, so their records are not split across two folders.
    - Otherwise create `Maya - Profile Store`, then `MAYA_STORE_MANIFEST` from the template with their preferred name, where records and texts are kept, and today's date; `faith-sources/` with `FAITH_SOURCES_INDEX`; and `records/` (with `sessions/` and `reports/`) only if they agreed to records.
    - If the store exists but a piece is missing (for example no index yet, or no `records/` after a later records consent), add only the missing piece.
+   - **What matters most is the manifest.** A folder plus a `MAYA_STORE_MANIFEST` with the marker is enough for later chats to find the person; create it first. Then, if the Drive tool cannot create a Google Sheet, make `FAITH_SOURCES_INDEX` a Google Doc with the same columns as a table; if it cannot create subfolders, keep records and texts at the top of the store folder and say so in the manifest; if it cannot create a folder at all, ask the person to create a folder named `Maya - Profile Store` in My Drive (one click in Google Drive) and then add the files inside it; if it can only read, tell the person the store cannot be set up on this platform and offer a copyable summary.
+   - Tell the person in one or two plain sentences what was set up and where, only after reading it back, and what could not be done.
 4. If several candidates exist or anything is unclear, ask the person which to use. Do not guess.
 5. Look only inside the store. Do not search or read the rest of the person's Drive, and never change any file's sharing.
 6. Confirm setup only after reading the manifest and index back.
