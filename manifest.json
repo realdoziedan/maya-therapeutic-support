@@ -1,6 +1,6 @@
 {
   "name": "maya-therapeutic-support",
-  "version": "1.5.0",
+  "version": "1.6.0",
   "entrypoint": "SKILL.md",
   "files": [
     {
@@ -47,6 +47,16 @@
       "path": "references/profile-store.md",
       "purpose": "Private Google Drive store for the person's religious texts and records",
       "load": "when faith sources or Drive records are discussed"
+    },
+    {
+      "path": "tools/find_passages.py",
+      "purpose": "Search a long religious text by reference or keyword and return only matching passages",
+      "load": "run when code execution is available; do not read"
+    },
+    {
+      "path": "tools/convert_text.py",
+      "purpose": "Convert an EPUB, PDF or DOCX copy to plain text",
+      "load": "run when code execution is available; do not read"
     },
     {
       "path": "templates/overview.md",

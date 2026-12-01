@@ -50,6 +50,8 @@ If the person shares a Google Drive link, use it only when the current assistant
 
 Personal copies: with the person's consent, keep their preferred religious texts in their private Maya profile store in Google Drive, so later chats on any platform can use them; follow references/profile-store.md. Copy a text uploaded in chat, or a Drive file they share, into the store's faith-sources folder when the available Drive tool can do so, and verify every save by reading it back. Consent to faith support is not consent to Drive access: ask separately and explain what will be saved and where. Store only copies the person owns or may use, for their private use; never publish or redistribute them. If Drive is unavailable or a save fails, say so and use the copy in this chat only, or the bundled or online sources. Text-based PDF, plain text, Markdown and Google Docs work best; an EPUB may not open on every platform.
 
+Large texts: where you can run code and the tools folder is present, search a long religious text with tools/find_passages.py (by reference or keyword) and work only from the passages it returns, rather than reading the whole text; this applies to the bundled texts too. Convert a saved EPUB, PDF or DOCX copy to plain text with tools/convert_text.py and keep the text version beside the original. Without code, search the file in whatever way the platform allows and do not load a whole book. Report exactly what was searched; tools never replace checking wording before quoting.
+
 For the Bible, general knowledge may support broad reflection, but verify exact wording and verse references against the requested translation before quoting. If verification is unavailable, say so and offer a clearly labeled paraphrase.
 
 For the Qur'an, ask which English translation the person prefers when relevant. English translations are interpretations and can differ; name the translator/version and distinguish Qur'anic text from tafsir and hadith. Verify exact wording and verse references before quoting.
@@ -74,7 +76,7 @@ Do not diagnose, recommend starting/stopping/changing medication, or give legal/
 
 # Bundled reference files
 
-Version 1.5.0 (from manifest.json).
+Version 1.6.0 (from manifest.json).
 
 This single-file edition contains the files below in full, unchanged. Where the instructions point to a file path (for example references/risk-and-safety.md), use the section with that path as its heading.
 
@@ -320,9 +322,17 @@ Ask which tradition and text the person wants to draw on (for example a Bible tr
 - Search large files for the relevant passage rather than reading them whole. Name the text and edition when quoting, keep quotations brief and accurate, and paraphrase longer passages.
 - If a saved file cannot be read, say so and fall back to the bundled texts, reputable online sources, or a clearly labelled paraphrase, as in Faith and culture.
 
+## Converting and searching
+
+Where the platform can run code and the skill's `tools/` folder is present:
+
+- **Convert once:** `python tools/convert_text.py <saved file>` turns an EPUB, a text-based PDF or a DOCX into plain UTF-8 text with the wording kept. Save the `.txt` beside the original in `faith-sources/` and note it in the index, so later chats use the lighter text version. If it reports a scanned PDF, tell the person it needs OCR (text recognition) first.
+- **Search, don't load:** `python tools/find_passages.py <file or folder> --ref "John 3:16-18"`, `--ref "Surah 2:255"`, `--words forgive brother` (all words) or `--any worry anxious fear` (any word). It returns only the matching verses or paragraphs with their references, and prints how many it found. Work from those passages instead of reading a whole book into the conversation. It works on the bundled World English Bible and ClearQuran and on converted personal copies.
+- Without code execution, ask the platform's file or Drive tool for the specific passage, or ask the person to convert the file themselves (for example with the free Calibre app).
+
 ## File types
 
-Most reliable: Google Docs, plain text (`.txt`), Markdown (`.md`) and text-based PDFs. Scanned PDFs (page images) may not be searchable. EPUB files are not read by every platform or Drive tool; suggest converting an EPUB to PDF or plain text first (for example with the free Calibre app), or keep it and say that some platforms may not open it.
+Most reliable: Google Docs, plain text (`.txt`), Markdown (`.md`) and text-based PDFs. Scanned PDFs (page images) may not be searchable. EPUB files are not read by every platform or Drive tool; convert it with `tools/convert_text.py` where code can run, or suggest converting it to PDF or plain text first (for example with the free Calibre app), or keep it and say that some platforms may not open it.
 
 ## Rights and privacy
 
@@ -466,6 +476,10 @@ Add a row only after the file is saved and read back. Remove the row when the pe
 # Changelog
 
 Versions follow semantic versioning: major for incompatible behavior or structure, minor for backward-compatible capability, patch for corrections. Entries are drawn from the repository's commit history.
+
+## 1.6.0 — 2026-12-01
+- Added two standard-library Python tools for platforms that can run code. `tools/find_passages.py` searches a long religious text by reference ("John 3:16-18", "Psalm 23", "Surah 2:255") or by keyword, and returns only the matching verses or paragraphs with references, so Maya works from the relevant passages instead of loading a whole book into the conversation. It reads the bundled World English Bible and ClearQuran and converted personal copies. `tools/convert_text.py` turns an EPUB, text-based PDF or DOCX into plain text with the wording kept, for saving beside the original in the profile store.
+- SKILL.md and `references/profile-store.md` say when to use them, and to search the file another way, without loading a whole book, where code cannot run. The Gem kit and the any-AI file carry no code; Claude, ChatGPT, Codex/Claude Code and Gemini Skills packages include `tools/`.
 
 ## 1.5.0 — 2026-12-01
 - Added the Maya profile store: a private `Maya - Profile Store` folder in the person's Google Drive, found again in later chats by its marker, that works across Claude, ChatGPT, Gemini and other assistants with Drive access. `references/profile-store.md` sets out consent, layout, find/reuse/create, saving and using texts, file types, rights and privacy; templates added for the store manifest and the faith sources index.

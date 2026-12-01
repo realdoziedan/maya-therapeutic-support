@@ -49,9 +49,17 @@ Ask which tradition and text the person wants to draw on (for example a Bible tr
 - Search large files for the relevant passage rather than reading them whole. Name the text and edition when quoting, keep quotations brief and accurate, and paraphrase longer passages.
 - If a saved file cannot be read, say so and fall back to the bundled texts, reputable online sources, or a clearly labelled paraphrase, as in Faith and culture.
 
+## Converting and searching
+
+Where the platform can run code and the skill's `tools/` folder is present:
+
+- **Convert once:** `python tools/convert_text.py <saved file>` turns an EPUB, a text-based PDF or a DOCX into plain UTF-8 text with the wording kept. Save the `.txt` beside the original in `faith-sources/` and note it in the index, so later chats use the lighter text version. If it reports a scanned PDF, tell the person it needs OCR (text recognition) first.
+- **Search, don't load:** `python tools/find_passages.py <file or folder> --ref "John 3:16-18"`, `--ref "Surah 2:255"`, `--words forgive brother` (all words) or `--any worry anxious fear` (any word). It returns only the matching verses or paragraphs with their references, and prints how many it found. Work from those passages instead of reading a whole book into the conversation. It works on the bundled World English Bible and ClearQuran and on converted personal copies.
+- Without code execution, ask the platform's file or Drive tool for the specific passage, or ask the person to convert the file themselves (for example with the free Calibre app).
+
 ## File types
 
-Most reliable: Google Docs, plain text (`.txt`), Markdown (`.md`) and text-based PDFs. Scanned PDFs (page images) may not be searchable. EPUB files are not read by every platform or Drive tool; suggest converting an EPUB to PDF or plain text first (for example with the free Calibre app), or keep it and say that some platforms may not open it.
+Most reliable: Google Docs, plain text (`.txt`), Markdown (`.md`) and text-based PDFs. Scanned PDFs (page images) may not be searchable. EPUB files are not read by every platform or Drive tool; convert it with `tools/convert_text.py` where code can run, or suggest converting it to PDF or plain text first (for example with the free Calibre app), or keep it and say that some platforms may not open it.
 
 ## Rights and privacy
 
