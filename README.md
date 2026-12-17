@@ -21,6 +21,8 @@ Maya is an AI therapy tool you can talk to when life feels heavy, a relationship
 
 > I need to tell my mum something difficult. Can we practise the conversation first?
 
+> Can you give me a reflection summary of the patterns you've noticed in what I've shared?
+
 > I'm Christian and I'd like faith to be part of this. I'm struggling to forgive someone.
 
 ## Download and install

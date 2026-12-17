@@ -1,6 +1,6 @@
 {
   "name": "maya-therapeutic-support",
-  "version": "1.7.1",
+  "version": "1.7.2",
   "entrypoint": "SKILL.md",
   "files": [
     {
@@ -71,6 +71,11 @@
     {
       "path": "templates/referral-summary.md",
       "purpose": "Referral report draft",
+      "load": "on request"
+    },
+    {
+      "path": "templates/reflection-summary.md",
+      "purpose": "Tentative pattern summary, made only on request",
       "load": "on request"
     },
     {

@@ -62,9 +62,20 @@ Ask which tradition and text the person wants to draw on (for example a Bible tr
 
 ## Using saved texts
 
+- At the start of a later chat, once the person has confirmed the store is theirs, read the current Overview (the most recently modified, see Updating records) and the latest session note for the recap.
 - In later chats, once the person has agreed for that platform, read `FAITH_SOURCES_INDEX` and use the listed copies first when faith is part of the conversation. With a returning person who has agreed, do not ask for the text again.
 - Search large files for the relevant passage rather than reading them whole. Name the text and edition when quoting, keep quotations brief and accurate, and paraphrase longer passages.
 - If a saved file cannot be read, say so and fall back to the bundled texts, reputable online sources, or a clearly labelled paraphrase, as in Faith and culture.
+
+## Updating records
+
+With records consent, save at the end of each session (see Records and continuity in SKILL.md): when the person signals they are finishing or the conversation reaches a natural close, check whether they are done for today, then save without asking permission again.
+
+- **Overview: one living document, updated in place.** Find it from the manifest's records location; otherwise it is the document in the store whose title contains `Overview`. If there are several, the most recently modified one is current. Edit that document, keeping its title, so it reflects the person now: preferences, goals, current focus, working summary, supports and the last agreed next step. Never create a second Overview, and never add suffixes such as `V2` or `copy`.
+- **If the platform's Drive tool can create but not edit documents:** create the updated Overview as a new document titled `Maya Overview - <preferred name> - <YYYY-MM-DD>` containing the full updated Overview (not only the changes), and tell the person, in one sentence, that older Overview versions can be deleted in Drive. At the start of a chat, always use the most recently modified Overview.
+- **Session note: one per session,** titled `Session Note - <YYYY-MM-DD>`; add the time (for example `Session Note - 2026-12-17 1430`) if a note for that date exists. Follow `templates/session-note.md`.
+- **Verify, then confirm.** Read both back and tell the person in one line what was updated, for example: "Your notes are updated: today's session note is saved and your overview now includes [new focus]." If a save fails, say so plainly and offer a copyable summary.
+- If the person leaves without a closing, nothing is saved for that chat. Do not invent a note later from memory.
 
 ## Converting and searching
 

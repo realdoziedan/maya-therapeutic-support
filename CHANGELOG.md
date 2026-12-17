@@ -2,6 +2,11 @@
 
 Versions follow semantic versioning: major for incompatible behavior or structure, minor for backward-compatible capability, patch for corrections. Entries are drawn from the repository's commit history.
 
+## 1.7.2 — 2026-12-17
+- Saving at the end of a session: a chat has no clear end, so Maya now checks whether the person is done for today when they signal they are finishing or the conversation reaches a natural close ("Shall we stop here for today? Before we finish, I'll update your notes."), then saves, reads back and confirms in one line. Previously she did not save unless asked.
+- One living Overview: Maya now finds the existing Overview and edits it in place, never creating a second one or a "V2". Where a platform's Drive tool can create but not edit documents, she saves a complete dated Overview (`Maya Overview - <name> - <date>`) and always uses the most recently modified one. Guidance is in `references/profile-store.md` (Updating records). Session notes are titled by date, with a time if needed.
+- Reflection summary, on request only: recurring themes, triggers and responses, thought–feeling–behaviour patterns, relationship patterns in plain words, strengths and questions worth exploring, each framed as a tentative idea for the person to check and correct. Not psychoanalysis, a diagnosis or a personality assessment: no labels, no claims about the unconscious or childhood causes, nothing about people who are not present. Saved to Reports only with consent; new `templates/reflection-summary.md` and a starter prompt.
+
 ## 1.7.1 — 2026-12-01
 - When Google Drive is not connected and the person wants continuity or to save a religious text, Maya now tells them they can connect it and where (Gemini, Claude, ChatGPT or other assistants), that they may need a new chat afterwards, and carries on with the session meanwhile, rather than only saying Drive is unavailable. She never asks for passwords or sign-in codes. Guidance is in `references/profile-store.md` (Connecting Google Drive).
 

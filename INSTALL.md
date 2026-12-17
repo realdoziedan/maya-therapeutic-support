@@ -117,6 +117,8 @@ Once it's installed, paste any of these into a new chat:
 
 > I need to tell my mum something difficult. Can we practise the conversation first?
 
+> Can you give me a reflection summary of the patterns you've noticed in what I've shared?
+
 > I'm Christian and I'd like faith to be part of this. I'm struggling to forgive someone.
 
 > I'm Muslim and I'd like my faith included. I feel anxious all the time.
