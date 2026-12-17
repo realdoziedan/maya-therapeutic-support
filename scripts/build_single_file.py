@@ -27,6 +27,7 @@ FILES = [
     "templates/overview.md",
     "templates/session-note.md",
     "templates/referral-summary.md",
+    "templates/reflection-summary.md",
     "templates/maya-store-manifest.md",
     "templates/faith-sources-index.md",
     "CHANGELOG.md",
